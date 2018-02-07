@@ -1,0 +1,93 @@
+Tables
+1. users
+2. accounts
+3. roles
+4. users_identity
+5. users_profile
+
+users
+
+
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| user_name  | varchar(20) | NO   | PRI | NULL    |       |
+| password   | varchar(10) | NO   |     | NULL    |       |
+| created_by | varchar(20) | NO   |     | NULL    |       |
+| update_by  | varchar(20) | NO   |     | NULL    |       |
+| created_at | datetime    | NO   |     | NULL    |       |
+| updated_at | datetime    | NO   |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+
+accounts
+
+
++--------------+-------------+------+-----+---------+----------------+
+| Field        | Type        | Null | Key | Default | Extra          |
++--------------+-------------+------+-----+---------+----------------+
+| account_no   | int(6)      | NO   | PRI | NULL    | auto_increment |
+| account_type | varchar(5)  | NO   |     | NULL    |                |
+| account_bal  | varchar(20) | NO   |     | NULL    |                |
+| user_name    | varchar(20) | NO   | MUL | NULL    |                |
+| created_by   | varchar(20) | NO   |     | NULL    |                |
+| update_by    | varchar(20) | NO   |     | NULL    |                |
+| created_at   | datetime    | NO   |     | NULL    |                |
+| updated_at   | datetime    | NO   |     | NULL    |                |
++--------------+-------------+------+-----+---------+----------------+
+
+
+roles
+
+
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| id        | int(5)      | NO   | PRI | NULL    |       |
+| user_name | varchar(20) | NO   | MUL | NULL    |       |
+| role      | varchar(10) | NO   |     | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+
+
+users_identity
+
+
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| id_type1   | varchar(10) | NO   |     | NULL    |       |
+| id_no1     | varchar(10) | NO   |     | NULL    |       |
+| id_type2   | varchar(10) | NO   |     | NULL    |       |
+| id_no2     | varchar(10) | NO   |     | NULL    |       |
+| user_name  | varchar(20) | NO   | MUL | NULL    |       |
+| created_by | varchar(20) | NO   |     | NULL    |       |
+| update_by  | varchar(20) | NO   |     | NULL    |       |
+| created_at | datetime    | NO   |     | NULL    |       |
+| updated_at | datetime    | NO   |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+
+
+users_profile
+
+
++-------------+-------------+------+-----+---------+----------------+
+| Field       | Type        | Null | Key | Default | Extra          |
++-------------+-------------+------+-----+---------+----------------+
+| first_name  | varchar(20) | NO   |     | NULL    |                |
+| middle_name | varchar(20) | YES  |     | NULL    |                |
+| last_name   | varchar(20) | NO   |     | NULL    |                |
+| user_name   | varchar(20) | NO   | MUL | NULL    |                |
+| address1    | varchar(15) | NO   |     | NULL    |                |
+| address2    | varchar(15) | YES  |     | NULL    |                |
+| city        | varchar(10) | NO   |     | NULL    |                |
+| state       | varchar(10) | NO   |     | NULL    |                |
+| zip         | int(5)      | NO   |     | NULL    |                |
+| country     | varchar(10) | NO   |     | NULL    |                |
+| nationality | varchar(10) | NO   |     | NULL    |                |
+| dob         | date        | NO   |     | NULL    |                |
+| gender      | varchar(5)  | NO   |     | NULL    |                |
+| id          | int(5)      | NO   | PRI | NULL    | auto_increment |
+| created_by  | varchar(20) | NO   |     | NULL    |                |
+| update_by   | varchar(20) | NO   |     | NULL    |                |
+| created_at  | datetime    | NO   |     | NULL    |                |
+| updated_at  | datetime    | NO   |     | NULL    |                |
++-------------+-------------+------+-----+---------+----------------+
